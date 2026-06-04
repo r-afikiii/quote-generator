@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quote-generator"
+version = "0.1.0"
+description = "A professional CLI quote generator with cache, favorites, and API fallback."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "rafikiii" }
+]
+keywords = ["cli", "quotes", "typer", "rich", "sqlite", "python"]
+dependencies = [
+    "typer>=0.12",
+    "requests>=2.32",
+    "rich>=13.7",
+    "python-dotenv>=1.0"
+]
+
+[project.scripts]
+quote-generator = "quote_generator.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
